@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datacensus — Análisis del Censo Nacional</title>
+  <link rel="icon" type="image/png" href="./img/Datacensus_logo.png">
+  <!-- Estilos principales -->
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/ia.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<!-- Navbar moderno -->
+<nav class="navbar">
+  <div class="container navbar-content">
+    <div class="navbar-logo">
+      <img src="./img/Datacensus_logo.png" alt="Datacensus Logo" onclick="location.href='index.html'" style="height: 70px; cursor: pointer;">
+    </div>
+    <div class="navbar-links" id="navbar-links">
+      <a href="index.html">Inicio</a>
+      <a href="about.html">Nosotros</a>
+      <a href="diccionario.html">Dicionario de Datos</a>
+      <a href="dashboard.html" id="dashboard-link">Dashboard</a>
+      <a href="login.html" id="login-link">Ingresar</a>
+      <a href="register.html" id="register-link">Registro</a>
+    </div>
+    <button class="navbar-toggle" id="navbar-toggle">☰</button>
+  </div>
+</nav>
+
+<!-- Hero principal -->
+
+<section class="hero">
+
+  <div class="hero-content container">
+
+    <!-- Agrega el style aquí en el h1 -->
+
+    <h1 style="color: #ffffff !important;">Analiza el Censo nacional con una nueva perspectiva</h1>
+
+    
+
+    <!-- Agrega el style aquí en el p -->
+
+    <p class="mt-4" style="color: #ffffff !important;">
+
+      Datacensus transforma los datos censales en gráficos claros, comparativos y descargables.  
+
+      Accede al dashboard para explorar información demográfica, regional y temporal con facilidad.
+
+    </p>
+
+
+
+    <!-- Botones de acción -->
+
+  </div>
+
+</section>
+
+  <!-- Sección de características -->
+  <section class="container mt-6">
+    <h2 class="text-center">Características principales</h2>
+     <div class="features-grid">
+    <a href="visuclara.html" class="card">
+      <h3>📊 Visualización clara</h3>
+      <p>Gráficos dinámicos y comparativos basados en datos reales.</p>
+    </a>
+    <a href="reportdescar.html" class="card">
+      <h3>📈 Contenido descargable</h3>
+      <p>Exporta datos en Excel, PDF o imágenes con un clic.</p>
+    </a>
+    <a href="asistenteia.html" class="card">
+      <h3>🤖 Asistente inteligente</h3>
+      <p>IA integrada que responde consultas y genera gráficos personalizados.</p>
+    </a>
+    <a href="analisis.html" class="card">
+      <h3>🔍 Análisis detallado</h3>
+      <p>Visualiza tendencias y comparaciones avanzadas de tus datos.</p>
+    </a>
+  </div>
+  </section>
+
+  <!-- Llamado a acción -->
+  <section class="cta mt-6">
+    <div class="container text-center">
+      <h2>Comienza a explorar los datos del censo hoy</h2>
+      <p class="mt-2">Crea una cuenta o inicia sesión para acceder al panel completo de visualización.</p>
+      <button onclick="location.href='register.html'" class="mt-4">Registrarme</button>
+    </div>
+  </section>
+
+  <!-- ********************************************** -->
+  <!-- CHATBOT INTEGRATION -->
+  <!-- ********************************************** -->
+  <div class="chatbot-container">
+    <div class="chat-window" id="chat-window">
+      <div class="chat-header">Asistente Datacensus</div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-message bot-message">¡Hola! Soy tu asistente para el Censo Nacional. ¿En qué puedo ayudarte hoy?</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Escribe un mensaje..." />
+        <button id="chat-send-btn" disabled>Enviar</button>
+      </div>
+    </div>
+    <button class="chatbot-button" id="chatbot-toggle-btn">💬</button>
+  </div>
+  <!-- ********************************************** -->
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Datacensus. Desarrollado por Alex.</p>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js"></script>
+
+  <!-- Control global de sesión -->
+  <script type="module" src="./js/auth.js"></script>
+
+  <!-- Script local para redirección del botón -->
+  <script>
+    document.getElementById("hero-login-btn").addEventListener("click", () => {
+      // Si el usuario ya tiene sesión iniciada, va directo al dashboard
+      const user = JSON.parse(localStorage.getItem("firebaseUser"));
+      if (user) {
+        window.location.href = "dashboard.html";
+      } else {
+        window.location.href = "login.html";
+      }
+    });
+  </script>
+  <script type="module" src="./js/session-handler.js"></script>
+   <script type="module" src="./js/ia.js"></script>
+
+  <script>
+  // Menú responsive
+  const toggle = document.getElementById("navbar-toggle");
+  const links = document.getElementById("navbar-links");
+  toggle?.addEventListener("click", () => {
+    links.classList.toggle("active");
+  });
+
+  // Redirección condicional del botón Dashboard
+  const dashboardLink = document.getElementById("dashboard-link");
+  if (dashboardLink) {
+    dashboardLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      const user = JSON.parse(localStorage.getItem("firebaseUser"));
+      if (user) {
+        window.location.href = "dashboard.html";
+      } else {
+        window.location.href = "login.html";
+      }
+    });
+  }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datacensus — Diccionario de Datos</title>
+  <link rel="icon" type="image/png" href="./img/Datacensus_logo.png">
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/ia.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Ajustes para que la tabla se vea bien dentro de la card */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 20px;
+      width: 100%;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px; /* Asegura que no se aplaste en móviles */
+    }
+    thead th {
+      background-color: #f3f4f6;
+      color: #374151;
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 2px solid #e5e7eb;
+      font-family: 'Inter', sans-serif;
+    }
+    tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f3f4f6;
+      color: #4b5563;
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    tbody tr:hover {
+      background-color: #f9fafb; /* Efecto hover suave */
+    }
+    .small-text {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+    .badge-type {
+      background: #e0e7ff;
+      color: #4338ca;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <div class="navbar-logo">
+        <img src="./img/Datacensus_logo.png" alt="Datacensus Logo" onclick="location.href='index.html'" style="height: 70px; cursor: pointer;">
+      </div>
+      <div class="navbar-links" id="navbar-links">
+        <a href="index.html">Inicio</a>
+        <a href="about.html">Nosotros</a>
+        <a href="diccionario.html">Dicionario de Datos</a>
+        <a href="dashboard.html" id="dashboard-link">Dashboard</a>
+        <a href="login.html" id="login-link">Ingresar</a>
+        <a href="register.html" id="register-link">Registro</a>
+      </div>
+      <button class="navbar-toggle" id="navbar-toggle">☰</button>
+    </div>
+  </nav>
+
+  <section class="container mt-6">
+    <div class="card">
+      <h1 class="text-center">Diccionario de Datos</h1>
+      <p class="mt-4 text-center">
+        El Diccionario de Datos de Datacensus es una herramienta esencial diseñada para garantizar la transparencia y el acceso democrático a la información pública. Este listado exhaustivo documenta todas las tablas, campos, tipos de datos y descripciones extraídas directamente de las fuentes oficiales del Instituto Nacional de Estadísticas (INE) de Chile.
+      </p>
+      <p class="text-center mt-2" style="color: #6b7280; font-size: 0.9rem;">
+        <strong>Campos totales: 159</strong>
+      </p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Tabla</th>
+              <th>Campo</th>
+              <th>Tipo dato</th>
+              <th>Descripción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>camion_aljibe</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas que usan camión aljibe como fuente de agua.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>codigo_comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>codigo_provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>codigo_region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>fuente_origen_agua_no_declarado</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas con fuente de origen de agua no declarada.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>id_key</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Clave primaria única.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>pozo_o_noria</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas que usan pozo o noria como fuente de agua.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>red_publica</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas que usan red pública como fuente de agua.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>rio_vertiente_lago</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas que usan río, vertiente o lago como fuente de agua.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>agua_vivienda</td>
+              <td>viviendas_particulares_con_moradores</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Número total de viviendas particulares con moradores.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>codigo_comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>codigo_provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>codigo_region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>deficultad_cuidado_personal</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con dificultad para el cuidado personal.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>dificultad_caminar_subir_escalera</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con dificultad para caminar o subir escaleras.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>dificultad_recordar_concentrarse</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con dificultad para recordar o concentrarse.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>dificultad_ver_incluso_lentes</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con dificultad para ver, incluso usando lentes.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>dificultado_oir_incluso_audifonos</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con dificultad para oír, incluso usando audífonos.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>difultad_para_comunicarse</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con dificultad para comunicarse o entender.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>grado_dificultad</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nivel o grado de dificultad (e.g., Leve, Moderado, Severo).</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>id_key</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Clave primaria única.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>discapacidad</td>
+              <td>region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>basica</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con nivel educativo Básica.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>codigo_comina</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>codigo_provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>codigo_region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>diferncial</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con educación diferencial.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>id_key</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Clave primaria única.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>media</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con nivel educativo Media.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>nivel_educativo_no_declarado</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con nivel educativo no declarado.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>nunca_asistio</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que nunca asistió a un establecimiento educativo.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>parvularia</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con nivel educativo Parvularia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>poblacion_censada</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Total de la población considerada para el nivel educativo.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>educacion</td>
+              <td>superior</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con nivel educativo Superior.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>genero</td>
+              <td>codigo_region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>genero</td>
+              <td>id_key</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Clave primaria única.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>genero</td>
+              <td>no_se_identifica_como_transgenero</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que no se identifica como transgénero.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>genero</td>
+              <td>poblacion_de_18_anos_o_mas</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población total de 18 años o más.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>genero</td>
+              <td>region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>genero</td>
+              <td>se_identifica_como_transgenero</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que se identifica como transgénero.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>genero</td>
+              <td>sin_clasifiacion</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población sin clasificación de identidad de género.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>baldosa_de_cemento</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Viviendas con baldosa de cemento.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>capa_cemento_sobre_tierra</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Viviendas con capa de cemento sobre tierra.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>codigo_comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>codigo_provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>codigo_region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>id_key</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Clave primaria única.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>material_piso_no_declarado</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Viviendas con material de piso no declarado.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>parquet_pisoflotante_ceramico_madera_alfombra</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Viviendas con material de piso específico.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>radier_sin_revestimiento</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Viviendas con radier sin revestimiento.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>regios</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>tierra</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Viviendas con material de piso Tierra.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>material_vivienda</td>
+              <td>viviendas_ocupadas_modradores_presentes</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Total de viviendas ocupadas con moradores presentes.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>migracion</td>
+              <td>codigo_comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>migracion</td>
+              <td>codigo_provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>migracion</td>
+              <td>codigo_region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>migracion</td>
+              <td>comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>migracion</td>
+              <td>id_key</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Clave primaria única.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>migracion</td>
+              <td>inmigrantes_internacionales</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Número de inmigrantes internacionales.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>migracion</td>
+              <td>pais_o_continente_nacimiento</td>
+              <td><span class="badge-type">text</span></td>
+              <td>País o continente de nacimiento.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>migracion</td>
+              <td>provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>migracion</td>
+              <td>region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion</td>
+              <td>cod_comuna</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Código administrativo de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion</td>
+              <td>cod_provincia</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Código administrativo de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion</td>
+              <td>cod_region</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Código administrativo de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion</td>
+              <td>comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion</td>
+              <td>grupos_edad</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Rango o grupo de edad.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion</td>
+              <td>hombres</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población masculina censada.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion</td>
+              <td>id_key</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Clave primaria única.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion</td>
+              <td>mujeres</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población femenina censada.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion</td>
+              <td>poblacion_censada</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Total de la población censada.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion</td>
+              <td>provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion</td>
+              <td>razon_h_vs_m</td>
+              <td><span class="badge-type">double precision</span></td>
+              <td>Razón de masculinidad (Hombres/Mujeres).</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion</td>
+              <td>region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>atacameno_o_lickanntay</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que se identifica como Atacameño o Lickanantay.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>aymara</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que se identifica como Aymara.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>chango</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que se identifica como Chango.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>codigo_comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>codigo_provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>codigo_region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>colla</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que se identifica como Colla.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>diaguita</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que se identifica como Diaguita.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>id_key</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Clave primaria única.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>kawesqar</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que se identifica como Kawésqar.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>mapuche</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que se identifica como Mapuche.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>otro</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con otro pueblo originario.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>poblacion_que_se_considera_originaria</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Total de la población que se considera originaria.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>pueblo_no_declarado</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con pueblo originario no declarado.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>quechua</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que se identifica como Quechua.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>rapa_nui</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que se identifica como Rapa Nui.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>selknam</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que se identifica como Selk'nam.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>poblacion_indigena</td>
+              <td>yagan</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población que se identifica como Yagán.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>budista</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población Budista.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>catolica</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población Católica.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>catolica_ortodoxa</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población Católica Ortodoxa.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>codigo_comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>codigo_region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>codigo_region_1</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Región (columna duplicada).</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>evangelica_o_protestante</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población Evangélica o Protestante.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>fe_behai</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población Fe Baháʼí.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>hinduista</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población Hinduista.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>id_key</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Clave primaria única.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>iglesia_de_los_santos_de_los_ultimos_dias</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población SUD (Mormones).</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>judia</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población Judía.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>musulmana</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población Musulmana.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>ninguna</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población sin ninguna religión.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>otras_religiones_o_creadores</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población Otras religiones o creencias.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>otros_cristianos</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población Otros cristianos.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>poblacion_15_anios_o_mas</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población de 15 años o más.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>religios_o_creador_no_declarado</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población con religión o creencia no declarada.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>religion</td>
+              <td>testigos_de_jehova</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Población Testigos de Jehová.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>codigo_comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>codigo_provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>codigo_region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>computador</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas con disponibilidad de computador.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>disponibilidad_equipo_o_servicio</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Tipo de disponibilidad.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>id_key</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Clave primaria única.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>internet_fija</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas con disponibilidad de internet fija.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>internet_movil</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas con disponibilidad de internet móvil.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>internet_satelital</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas con disponibilidad de internet satelital.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>movil</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas con disponibilidad de teléfono móvil.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>servicios</td>
+              <td>tablet</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas con disponibilidad de tablet.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>casa_acceso_directo_calle</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas tipo Casa con acceso directo a la calle.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>casa_condominio_cerrado</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas tipo Casa en condominio cerrado.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>codigo_comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>codigo_provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>codigo_region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Código administrativo de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>comuna</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Comuna.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>depto_edificon_con_ascensor</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas tipo Departamento en edificio con ascensor.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>depto_edificon_sin_ascensor</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas tipo Departamento en edificio sin ascensor.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>id_key</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Clave primaria única.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>mediagua</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas tipo Mediagua.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>movil_carpa_casarodante</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas tipo Móvil, carpa o casa rodante.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>otro_tipo_de_vivienda</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Otro tipo de vivienda.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>pieza_en _casa</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas tipo Pieza en casa o conventillo.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>provincia</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Provincia.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>region</td>
+              <td><span class="badge-type">text</span></td>
+              <td>Nombre de la Región.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>vivienda_colectiva</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas tipo Vivienda Colectiva.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>vivienda_tradiciona_indigena</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Viviendas tipo tradicional indígena.</td>
+            </tr>
+            <tr>
+              <td class='small-text'>topologia_vivienda</td>
+              <td>viviendas_censadas</td>
+              <td><span class="badge-type">int</span></td>
+              <td>Total de viviendas censadas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card text-center">
+      <h2>Contacto</h2>
+      <p class="mt-2">¿Tienes dudas sobre los datos o el glosario?</p>
+      <p>Escríbenos a: <strong>informatico.q@gmail.com</strong></p>
+      <button id="access-dashboard" class="mt-4">Acceder al Dashboard</button>
+    </div>
+  </section>
+
+  <div class="chatbot-container">
+    <div class="chat-window" id="chat-window">
+      <div class="chat-header">Asistente Datacensus</div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-message bot-message">¡Hola! Soy tu asistente para el Censo Nacional. ¿En qué puedo ayudarte hoy?</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Escribe un mensaje..." />
+        <button id="chat-send-btn" disabled>Enviar</button>
+      </div>
+    </div>
+    <button class="chatbot-button" id="chatbot-toggle-btn">💬</button>
+  </div>
+  <footer>
+    <p>© 2025 Datacensus. Proyecto desarrollado por Alex. Todos los derechos reservados.</p>
+  </footer>
+
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js"></script>
+  <script type="module" src="./js/auth.js"></script>
+
+  <script>
+    document.getElementById("access-dashboard").addEventListener("click", () => {
+      const user = JSON.parse(localStorage.getItem("firebaseUser"));
+      if (user) {
+        window.location.href = "dashboard.html";
+      } else {
+        window.location.href = "login.html";
+      }
+    });
+  </script>
+  <script type="module" src="./js/session-handler.js"></script>
+  <script>
+  // Menú responsive
+  const toggle = document.getElementById("navbar-toggle");
+  const links = document.getElementById("navbar-links");
+  toggle?.addEventListener("click", () => {
+    links.classList.toggle("active");
+  });
+
+  // Redirección condicional del botón Dashboard
+  const dashboardLink = document.getElementById("dashboard-link");
+  if (dashboardLink) {
+    dashboardLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      const user = JSON.parse(localStorage.getItem("firebaseUser"));
+      if (user) {
+        window.location.href = "dashboard.html";
+      } else {
+        window.location.href = "login.html";
+      }
+    });
+  }
+</script>
+<script type="module" src="./js/ia.js"></script>
+
+</body>
+</html>

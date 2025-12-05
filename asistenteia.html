@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datacensus — Sobre el proyecto</title>
+  <link rel="icon" type="image/png" href="./img/Datacensus_logo.png">
+  <!-- Estilos -->
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/ia.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Navbar -->
+<!-- Navbar moderno -->
+<nav class="navbar">
+  <div class="container navbar-content">
+    <div class="navbar-logo">
+      <img src="./img/Datacensus_logo.png" alt="Datacensus Logo" onclick="location.href='index.html'" style="height: 70px; cursor: pointer;">
+    </div>
+    <div class="navbar-links" id="navbar-links">
+      <a href="index.html">Inicio</a>
+      <a href="about.html">Nosotros</a>
+      <a href="diccionario.html">Dicionario de Datos</a>
+      <a href="dashboard.html" id="dashboard-link">Dashboard</a>
+      <a href="login.html" id="login-link">Ingresar</a>
+      <a href="register.html" id="register-link">Registro</a>
+    </div>
+    <button class="navbar-toggle" id="navbar-toggle">☰</button>
+  </div>
+</nav>
+
+  <!-- Sección principal -->
+  <section class="container mt-6">
+
+    <!-- Sección de valores -->
+
+    <div class="card">
+      <h1 class="text-center">Uso de nuestra IA</h1>
+      <p class="mt-4">
+        <strong>Por favor, lea bien para evitar confusiones</strong>, nuestra IA tiene funciones de aprendizaje automatico el cual al hacerle consultas o solicitudes para futuras proximas consultas de proximos usuarios.
+      </p>
+      <p class="mt-4">
+      <p class="mt-4">
+        <strong>El uso de la IA</strong>, Es simple!!!, solo necesita escribir en el chat lo que necesita, solo necesita una redaccion simple con lo que solicite, como por ejemplo:
+      </p>
+      <p class="mt-4">
+        <em>“Necesito la cantidad de personas que hay en la segunda region.”</em>
+      </p>
+    </div>
+
+    <div class="card">
+      <h1 class="text-center">Nuestros objetivos con la IA</h1>
+      <p class="mt-4">
+        Nuestros objetivos con nuestra inteligencia artificial, es la facilidad del filtro de datos que otorgamos a nuestros usuarios para su uso libre de estos. 
+      </p>
+    </div>
+
+  <!-- ********************************************** -->
+  <!-- CHATBOT INTEGRATION -->
+  <!-- ********************************************** -->
+  <div class="chatbot-container">
+    <div class="chat-window" id="chat-window">
+      <div class="chat-header">Asistente Datacensus</div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-message bot-message">¡Hola! Soy tu asistente para el Censo Nacional. ¿En qué puedo ayudarte hoy?</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Escribe un mensaje..." />
+        <button id="chat-send-btn" disabled>Enviar</button>
+      </div>
+    </div>
+    <button class="chatbot-button" id="chatbot-toggle-btn">💬</button>
+  </div>
+  <!-- ********************************************** -->
+
+    <!-- Sección de contacto -->
+    <div class="card text-center">
+      <h2>Contacto</h2>
+      <p class="mt-2">¿Tienes dudas o comentarios sobre Datacensus?</p>
+      <p>Escríbenos a: <strong>informatico.q@gmail.com</strong></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Datacensus. Proyecto desarrollado por Alex. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- ================================ -->
+  <!-- 🧩 Scripts -->
+  <!-- ================================ -->
+  <script type="module" src="./js/auth.js"></script>
+  <script type="module" src="./js/export.js"></script>
+  <script type="module" src="./js/ia.js"></script>
+
+  <!-- ================================ -->
+  <!-- 🔥 Firebase SDK -->
+  <!-- ================================ -->
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js"></script>
+  <script type="module" src="./js/auth.js"></script>
+
+  <!-- ================================ -->
+  <!-- 🚀 Redirección inteligente -->
+  <!-- ================================ -->
+  <script>
+    document.getElementById("access-dashboard").addEventListener("click", () => {
+      const user = JSON.parse(localStorage.getItem("firebaseUser"));
+      if (user) {
+        // Si ya está logueado, va directo al dashboard
+        window.location.href = "dashboard.html";
+      } else {
+        // Si no está logueado, lo redirige al login
+        window.location.href = "login.html";
+      }
+    });
+  </script>
+  <script type="module" src="./js/session-handler.js"></script>
+  <script>
+  // Menú responsive
+  const toggle = document.getElementById("navbar-toggle");
+  const links = document.getElementById("navbar-links");
+  toggle?.addEventListener("click", () => {
+    links.classList.toggle("active");
+  });
+
+  // Redirección condicional del botón Dashboard
+  const dashboardLink = document.getElementById("dashboard-link");
+  if (dashboardLink) {
+    dashboardLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      const user = JSON.parse(localStorage.getItem("firebaseUser"));
+      if (user) {
+        window.location.href = "dashboard.html";
+      } else {
+        window.location.href = "login.html";
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

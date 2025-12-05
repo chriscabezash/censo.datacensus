@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datacensus — Dashboard Censal</title>
+
+    <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/ia.css" />
+  <link rel="stylesheet" href="./css/estilostodo.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>DATACENSUS - Dashboard (Optimizado)</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+<header>
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <div class="navbar-logo">
+        <h2 onclick="location.href='index.html'">Datacensus</h2>
+      </div>
+      <div class="navbar-links" id="navbar-links">
+        <a href="index.html">Inicio</a>
+        <a href="about.html">Nosotros</a>
+        <a href="dashboard.html" id="dashboard-link">Dashboard</a>
+        <a href="login.html" id="login-link">Ingresar</a>
+        <a href="register.html" id="register-link">Registro</a>
+      </div>
+      <button class="navbar-toggle" id="navbar-toggle">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 -mt-8">
+
+    <section class="card p-12 mb-6">
+    <div class="grid md:grid-cols-4 gap-4">
+      <div>
+        <label class="text-sm font-semibold muted">Colección</label>
+        <select id="select-collection" class="input mt-2 w-full"></select>
+      </div>
+
+      <div>
+        <label class="text-sm font-semibold muted">Campo de Filtro</label>
+        <select id="select-filter-field" class="input mt-2 w-full"></select>
+      </div>
+
+      <div>
+        <label class="text-sm font-semibold muted">Valor de Filtro</label>
+        <select id="select-filter-value" class="input mt-2 w-full"></select>
+      </div>
+
+      <div class="flex flex-col gap-3 justify-end">
+        <div class="flex gap-2">
+          <button id="btn-apply-filter" class="btn-primary w-1/2">Aplicar Filtro</button>
+          <button id="btn-clear-filter" class="btn-ghost w-1/2">Limpiar</button>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-export-csv" class="btn-ghost w-1/2">Exportar CSV</button>
+          <button id="btn-export-chart" class="btn-ghost w-1/2">Exportar PNG</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section class="card p-6 mb-6">
+    <div class="flex items-center justify-between">
+      <h3 class="text-lg font-bold">✅ Primeros 5 Resultados del Filtro</h3>
+      <div id="summary" class="muted text-sm">Cargando datos...</div>
+    </div>
+
+    <div class="overflow-x-auto mt-4">
+      <table>
+        <thead><tr id="table-head-top"></tr></thead>
+        <tbody id="table-body-top"></tbody>
+      </table>
+    </div>
+  </section>
+
+    <section class="grid lg:grid-cols-4 gap-4 mb-8">
+    <aside class="lg:col-span-1 card p-6">
+      <h4 class="font-bold mb-3">📊 Configuración de Gráfico</h4>
+
+      <label class="text-sm muted">Tipo de Gráfico</label>
+      <select id="select-chart-mode" class="input mt-2 w-full">
+        <option value="bar">Barras</option>
+        <option value="pie">Pastel</option>
+      </select>
+
+      <label class="text-sm muted mt-4">Agrupar por Categoría</label>
+      <select id="select-category-field" class="input mt-2 w-full"></select>
+
+      <label class="text-sm muted mt-4">Sumar Campo Numérico</label>
+      <select id="select-numeric-field" class="input mt-2 w-full"></select>
+
+      <p class="text-xs muted mt-4">Sugerencia: Para mejores resultados selecciona <strong>region</strong> y <strong>poblacion_censada</strong> (ya preseleccionados).</p>
+    </aside>
+
+    <div class="lg:col-span-3 card p-6">
+      <div class="flex items-start justify-between">
+        <h4 id="chart-title" class="font-bold text-lg">Gráfico</h4>
+      </div>
+      <div class="chart-wrap mt-4">
+        <canvas id="mainChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+    <section class="card p-6 mb-12 hidden" id="full-table-card">
+    <h4 class="font-bold mb-3">Tabla de Datos Completa</h4>
+    <div style="max-height:420px; overflow:auto;">
+      <table>
+        <thead><tr id="table-head"></tr></thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="error-log" class="mt-6 p-4 bg-red-50 border border-red-200 rounded-lg hidden">
+    <h4 class="font-semibold text-red-700">🚨 Errores</h4>
+    <ul id="error-list" class="text-sm text-red-600 mt-2"></ul>
+  </div>
+
+</main>
+
+     
+  <script type="module" src="./js/datos.js"></script>
+          <div class="chatbot-container">
+    <div class="chat-window" id="chat-window">
+      <div class="chat-header">Asistente Datacensus</div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-message bot-message">¡Hola! Soy tu asistente para el Censo Nacional. ¿En qué puedo ayudarte hoy?</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Escribe un mensaje..." />
+        <button id="chat-send-btn" disabled>Enviar</button>
+      </div>
+    </div>
+    <button class="chatbot-button" id="chatbot-toggle-btn">💬</button>
+  </div>
+          <footer>
+    <p>© 2025 Datacensus. Dashboard de análisis censal.</p>
+  </footer>
+
+        <script src="./libs/chart.min.js"></script>
+  <script src="./libs/xlsx.full.min.js"></script>
+  <script src="./libs/jspdf.umd.min.js"></script>
+  <script src="./libs/html2canvas.min.js"></script>
+  <script src="./libs/FileSaver.min.js"></script>
+
+        <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.13.0/firebase-storage.js"></script>
+
+        <script type="module" src="./js/auth.js"></script>
+  <script type="module" src="./js/export.js"></script>
+  <script type="module" src="./js/dashboard.js"></script>
+
+        <script>
+    // Se ha ELIMINADO la verificación de sesión que obligaba
+    // a ir a login.html al cargar esta página.
+    document.addEventListener("DOMContentLoaded", () => {
+      const user = JSON.parse(localStorage.getItem("firebaseUser"));
+      // Solo se mantiene la lógica de mostrar el enlace de administrador si el usuario es el especificado.
+      if (user && user.email === "informatico.q@gmail.com") {
+        // Asumiendo que existe un admin-link, aunque no está en el HTML original.
+        // Si no existe, esta línea no hace nada.
+        document.getElementById("admin-link")?.style.display = "inline-block";
+      }
+    });
+  </script>
+  <script type="module" src="./js/session-handler.js"></script>
+
+
+  <script>
+  // Menú responsive
+  const toggle = document.getElementById("navbar-toggle");
+  const links = document.getElementById("navbar-links");
+  toggle?.addEventListener("click", () => {
+    links.classList.toggle("active");
+  });
+
+  // Redirección condicional del botón Dashboard - MODIFICADO
+  const dashboardLink = document.getElementById("dashboard-link");
+  if (dashboardLink) {
+    // Se ha ELIMINADO el event listener que forzaba la redirección a login
+    // si no había usuario en localStorage.
+    // Ahora el enlace simple <a href="dashboard.html"> funciona directamente.
+    dashboardLink.addEventListener("click", (e) => {
+      // Permite que el comportamiento por defecto del enlace (<a href="dashboard.html">) ocurra.
+      // Se puede comentar o eliminar toda la sección si no se necesita el menú responsive.
+      // e.preventDefault();
+      // const user = JSON.parse(localStorage.getItem("firebaseUser"));
+      // if (user) {
+      //   window.location.href = "dashboard.html";
+      // } else {
+      //   window.location.href = "login.html";
+      // }
+    });
+  }
+</script>
+<script type="module" src="./js/ia.js"></script>
+
+</body>
+</html>
