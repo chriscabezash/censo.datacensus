@@ -19,24 +19,13 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
-
 import {
   getFirestore,
   doc,
   setDoc,
+  getDoc,
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
-
-// ============================================================
-// 🔧 Configuración Firebase
-// ============================================================
-const firebaseConfig = {
-  apiKey: "AIzaSyBl0_qNvnPXNx0HXSjB800n5pPbiriKeRA",
-  authDomain: "datacensus.firebaseapp.com",
-  projectId: "datacensus",
-  storageBucket: "datacensus.firebasestorage.app",
-  messagingSenderId: "292911699949",
-  appId: "1:292911699949:web:d37091fa5dfc6d8268b9e4",
-};
+import { firebaseConfig } from "./config.js";
 
 // ============================================================
 // 🚀 Inicialización
@@ -47,8 +36,6 @@ const db = getFirestore(app);
 
 // Mantener sesión persistente (localStorage)
 await setPersistence(auth, browserLocalPersistence);
-
-const ADMIN_EMAIL = "informatico.q@gmail.com";
 
 // ============================================================
 // 🔹 GUARDAR USUARIO EN LOCALSTORAGE
@@ -87,7 +74,7 @@ if (registerForm) {
         uid: user.uid,
         email: user.email,
         name: name,
-        role: user.email === ADMIN_EMAIL ? "admin" : "user",
+        role: "user",
         createdAt: new Date().toISOString(),
       });
 
@@ -115,8 +102,12 @@ if (loginForm) {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
+      const userDoc = await getDoc(doc(db, "users", user.uid));
+      const userData = userDoc.data();
+
       saveUserSession(user);
-      if (user.email === ADMIN_EMAIL) {
+
+      if (userData && userData.role === "admin") {
         window.location.href = "admin.html";
       } else {
         window.location.href = "dashboard.html";
@@ -140,21 +131,25 @@ async function googleSignIn() {
     const result = await signInWithPopup(auth, provider);
     const user = result.user;
 
-    await setDoc(
-      doc(db, "users", user.uid),
-      {
+    const userDocRef = doc(db, "users", user.uid);
+    const userDoc = await getDoc(userDocRef);
+
+    if (!userDoc.exists()) {
+      await setDoc(userDocRef, {
         uid: user.uid,
         email: user.email,
         name: user.displayName,
-        role: user.email === ADMIN_EMAIL ? "admin" : "user",
+        role: "user",
         createdAt: new Date().toISOString(),
-      },
-      { merge: true }
-    );
+      });
+    }
+
+    const userData = (await getDoc(userDocRef)).data();
 
     saveUserSession(user);
     alert("✅ Bienvenido " + user.displayName);
-    if (user.email === ADMIN_EMAIL) {
+
+    if (userData && userData.role === "admin") {
       window.location.href = "admin.html";
     } else {
       window.location.href = "dashboard.html";
@@ -171,26 +166,26 @@ if (googleBtnRegister) googleBtnRegister.addEventListener("click", googleSignIn)
 // ============================================================
 // 🔹 CONTROL GLOBAL DE SESIÓN Y REDIRECCIÓN
 // ============================================================
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   const page = window.location.pathname.split("/").pop();
 
   if (!user) {
     clearUserSession();
 
-    // Evitar acceso a páginas privadas sin sesión
     if (["dashboard.html", "admin.html"].includes(page)) {
       window.location.href = "login.html";
     }
   } else {
     saveUserSession(user);
 
-    // Evitar volver al login o registro si ya está logueado
     if (["login.html", "register.html"].includes(page)) {
       window.location.href = "dashboard.html";
     }
 
-    // Verificar acceso admin
-    if (page === "admin.html" && user.email !== ADMIN_EMAIL) {
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+    const userData = userDoc.data();
+
+    if (page === "admin.html" && (!userData || userData.role !== "admin")) {
       alert("⚠️ Acceso denegado. No eres administrador.");
       window.location.href = "dashboard.html";
     }
